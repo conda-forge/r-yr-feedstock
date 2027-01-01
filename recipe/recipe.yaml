@@ -12,7 +12,7 @@ source:
   sha256: cef74adf4b6cb4e0a04f9c4a2dc73b40fd0f99c6655e9ae4e15ad90acc5a5866
 
 build:
-  number: 0
+  number: 1
   dynamic_linking:
     rpaths:
       - lib/R/lib/
@@ -39,6 +39,9 @@ build:
       - if: win
         then:
           - |
+            @rem Fix missing PKG_LIB flag
+            sed -i 's/-lntdll/-lntdll -lsynchronization/g' src/Makevars.win.in
+
             @rem R on conda-forge Windows is built with Rtools (MinGW), so Rust
             @rem must target the GNU ABI. tools/config.R / Makevars.win.in honor
             @rem CARGO_BUILD_TARGET (paired with rust-std-x86_64-pc-windows-gnu).
