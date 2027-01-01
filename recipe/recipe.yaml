@@ -39,6 +39,9 @@ build:
       - if: win
         then:
           - |
+            @rem Fix missing PKG_LIB flag
+            sed -i 's/-lntdll/-lntdll -lsynchronization/g' src/Makevars.win.in
+
             @rem R on conda-forge Windows is built with Rtools (MinGW), so Rust
             @rem must target the GNU ABI. tools/config.R / Makevars.win.in honor
             @rem CARGO_BUILD_TARGET (paired with rust-std-x86_64-pc-windows-gnu).
